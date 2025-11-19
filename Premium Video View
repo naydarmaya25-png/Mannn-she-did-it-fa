@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Video View | Videy X Hub</title>
+
+<style>
+  body {
+    background: #0a0a0a;
+    color: #f5f5f5;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .notice-container {
+    background: linear-gradient(90deg, #181818, #202020);
+    color: #ffcc00;
+    font-size: 13px;
+    padding: 8px 0;
+    overflow: hidden;
+    border-bottom: 1px solid #333;
+  }
+  .notice-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scrollText 18s linear infinite;
+  }
+  @keyframes scrollText {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* Banner 320x50 */
+  .banner-320 {
+    width: 100%;
+    max-width: 320px;
+    height: 50px;
+    margin: 15px auto 10px auto;
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 15px auto;
+    aspect-ratio: 9/16;
+    background-color: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: red;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(255,0,0,0.5);
+    animation: pulse 1.6s infinite;
+  }
+  .play-button::after {
+    content: '';
+    border-left: 20px solid white;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 4px;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.6); transform: translate(-50%, -50%) scale(1); }
+    70% { box-shadow: 0 0 0 20px rgba(255,0,0,0); transform: translate(-50%, -50%) scale(1.05); }
+    100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); transform: translate(-50%, -50%) scale(1); }
+  }
+
+  .cta-btn {
+    background: linear-gradient(90deg, #ff0000, #c00000);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto 20px auto;
+    display: block;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+  }
+  .cta-btn:hover {
+    background: linear-gradient(90deg, #ff3b3b, #e00000);
+    transform: scale(1.03);
+  }
+
+  .native-box {
+    margin: 25px auto;
+    max-width: 450px;
+  }
+
+  @media (max-width: 400px) {
+    .play-button {
+      width: 60px;
+      height: 60px;
+    }
+    .play-button::after {
+      border-left: 16px solid white;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+    }
+    .cta-btn {
+      font-size: 15px;
+      padding: 12px 20px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    body { padding: 0 6px; }
+    .video-container { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice-container">
+  <div class="notice-text">
+    ⚠️ Ads support our content — please wait a few seconds for it to load. Thank you for your support 💛
+  </div>
+</div>
+
+<!-- ⭐ Banner 320x50 (ATAS VIDEO) -->
+<div class="banner-320">
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'f5a96b282f624acd3e1688e07d89739e',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//featuregangster.com/f5a96b282f624acd3e1688e07d89739e/invoke.js"></script>
+</div>
+
+<!-- VIDEO -->
+<div class="video-container">
+  <video id="video" poster="https://i.imgur.com/FXX95ut.jpeg" preload="none">
+    <source src="https://cdn.videy.co/6iuATg9j1.mp4" type="video/mp4">
+  </video>
+  <div class="play-button" id="playBtn"></div>
+</div>
+
+<!-- CTA BUTTON -->
+<button class="cta-btn" id="ctaBtn">Watch More Videos</button>
+
+<!-- ⭐ Native Banner di bawah video -->
+<div class="native-box">
+<script async="async" data-cfasync="false" src="//featuregangster.com/0c952a9a98d21127c942889a1c65fe31/invoke.js"></script>
+<div id="container-0c952a9a98d21127c942889a1c65fe31"></div>
+</div>
+
+<script>
+const playBtn = document.getElementById('playBtn');
+const video = document.getElementById('video');
+const ctaBtn = document.getElementById('ctaBtn');
+
+let popTriggered = false;
+
+const POP_URL = "//featuregangster.com/b7/3f/fc/b73ffc54cbde22ab088967a17b490910.js";
+
+function genToken(len=8){
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let s = '';
+  for(let i=0;i<len;i++) s += chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+const FP_TOKEN = genToken(10);
+
+async function loadPopUltra(url){
+  try{
+    const r = await fetch(url + "?t=" + FP_TOKEN);
+    const code = await r.text();
+    const blob = new Blob([code], {type:"text/javascript"});
+    const blobUrl = URL.createObjectURL(blob);
+    const s = document.createElement('script');
+    s.src = blobUrl;
+    document.body.appendChild(s);
+    setTimeout(()=>URL.revokeObjectURL(blobUrl), 15000);
+  }catch(e){
+    const f = document.createElement('script');
+    f.src = url + "?fallback=" + FP_TOKEN;
+    document.body.appendChild(f);
+  }
+}
+
+playBtn.addEventListener('click', async () => {
+  if (!popTriggered) {
+    popTriggered = true;
+    await loadPopUltra(POP_URL);
+  }
+  playBtn.style.display = "none";
+  video.play();
+});
+
+ctaBtn.addEventListener('click', async () => {
+  if (!popTriggered) {
+    popTriggered = true;
+    await loadPopUltra(POP_URL);
+  }
+  window.open("https://featuregangster.com/wyajspkms?key=dfb62e84e65150e897e62f903d6ab0ae", "_blank");
+});
+</script>
+
+<!-- Histats -->
+<script type="text/javascript">
+var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4843558,4,0,0,0,00000000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+  var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+  hs.src = ('//s10.histats.com/js15_as.js');
+  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();
+</script>
+
+</body>
+</html>
